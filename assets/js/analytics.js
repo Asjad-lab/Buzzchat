@@ -6,7 +6,7 @@
  *
  * PRIVACY RULE: Never pass PII (name, email, phone, business name) to trackEvent().
  */
-window.BUZZCHAT_GA4_ID = 'G-XXXXXXXXXX';
+window.BUZZCHAT_GA4_ID = 'G-ZG17PVRDQ9';
 
 (function initBuzzChatAnalytics() {
   const UTM_KEY = 'buzzchat_utm_params';
