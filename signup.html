@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — Start Your BuzzChat Free Trial</title>
+  <meta name="description" content="Register your Pakistani e-commerce business for BuzzChat across Instagram, Facebook Messenger and WhatsApp. Choose Basic, Standard or Premium with no real card required." />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/analytics.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="BuzzChat Home">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1E1348"/>
+          <path d="M12 10H22C24.76 10 27 12.24 27 15C27 17.76 24.76 20 22 20H12V10Z" fill="#FFC83D"/>
+          <path d="M12 20H24C26.76 20 29 22.24 29 25C29 27.76 26.76 30 24 30H12V20Z" fill="#FFC83D"/>
+          <rect x="12" y="10" width="4" height="22" rx="1.5" fill="#FFC83D"/>
+          <circle cx="19.5" cy="15" r="2" fill="#1E1348"/>
+          <circle cx="20.5" cy="25" r="2.2" fill="#1E1348"/>
+          <circle cx="30" cy="11" r="3" fill="#CF3F26"/>
+        </svg>
+        <span>Buzz<span class="chat">Chat</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/#product">Product</a>
+        <a href="/#how-it-works">How it works</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/signup" class="active">Sign Up</a>
+        <a href="/admin">Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/pricing" class="btn btn-secondary" style="padding:9px 16px;font-size:14px;">Compare plans</a>
+        <button type="button" class="mobile-menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="/#product">Product</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/admin">Admin</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="pill-tag"><span class="pill-dot"></span><span>Persistent registration &middot; Sandbox / Trial mode only</span></div>
+        <h1>Start your <span class="hl">BuzzChat account.</span></h1>
+        <p>Submit your store details below to save your registration securely. No real card details are collected and no payments are charged.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px;">
+      <div class="container signup-grid">
+        <div class="card-panel">
+          <div id="utmDebugBadge" class="hidden" style="display:inline-block;background:var(--lilac);color:var(--signal);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;margin-bottom:14px;"></div>
+
+          <form id="signupForm" novalidate>
+            <div class="form-group">
+              <label for="fullName">Full name *</label>
+              <input id="fullName" name="full_name" type="text" placeholder="e.g. Ayesha Khan" autocomplete="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="businessName">Business name *</label>
+              <input id="businessName" name="business_name" type="text" placeholder="e.g. Lahore Looms" autocomplete="organization" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Business email *</label>
+              <input id="email" name="email" type="email" placeholder="owner@lahorelooms.pk" autocomplete="email" required />
+              <span class="field-hint">We never send your personal details to Google Analytics.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="businessPlatform">Primary business platform *</label>
+              <select id="businessPlatform" name="business_platform" required>
+                <option value="">Select your platform</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Facebook Messenger">Facebook Messenger</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Multiple (Instagram, Messenger & WhatsApp)">Multiple (Instagram, Messenger &amp; WhatsApp)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="selectedPlan">Selected plan *</label>
+              <select id="selectedPlan" name="selected_plan" required>
+                <option value="Basic">Basic — Rs. 4,999/month (1,000 AI replies, 500 comments)</option>
+                <option value="Standard" selected>Standard — Rs. 9,999/month (3,000 AI replies, 2,000 comments)</option>
+                <option value="Premium">Premium — Rs. 19,999/month (10,000 AI replies, 5,000 comments)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentMode">Registration mode</label>
+              <select id="paymentMode" name="payment_mode">
+                <option value="trial_sandbox" selected>Free Trial Registration (no card needed)</option>
+                <option value="sandbox_checkout">Sandbox Checkout Simulation (test mode only — Rs. 0 charged)</option>
+              </select>
+            </div>
+
+            <div class="test-mode-box">
+              <label class="consent-label" for="isTestSubmission" style="color:var(--midnight);font-size:13px;">
+                <input id="isTestSubmission" name="is_test_submission" type="checkbox" />
+                <span><strong>Mark as Test / Demo Submission</strong> (recommended when demonstrating the university project so it is tagged in the Admin Dashboard).</span>
+              </label>
+            </div>
+
+            <p style="font-size:12.5px;color:var(--ink-muted);margin-bottom:16px;">
+              By submitting this form, you agree to our
+              <a href="/terms-of-service" style="color:var(--signal);text-decoration:underline;">Terms of Service</a>,
+              <a href="/privacy-policy" style="color:var(--signal);text-decoration:underline;">Privacy Policy</a>, and
+              <a href="/refund-policy" style="color:var(--signal);text-decoration:underline;">Refund Policy</a>.
+            </p>
+
+            <button type="submit" id="signupSubmitBtn" class="btn btn-primary" style="width:100%;">Complete registration &rarr;</button>
+            <div id="signupFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+          </form>
+
+          <!-- SUCCESS STATE (only shown after HTTP 201 from /api/signup) -->
+          <div id="signupSuccessCard" class="success-card hidden" role="status" aria-live="polite">
+            <h3>Registration saved!</h3>
+            <p style="color:#166534;font-size:14.5px;">Your BuzzChat signup has been stored in our database. Keep this reference ID for your records or project demo screenshot.</p>
+            <div class="ref-pill" id="successRef">BC-000000</div>
+            <div style="font-size:14px;line-height:1.8;color:var(--midnight);margin-bottom:18px;">
+              <div><strong>Plan:</strong> <span id="successPlan"></span></div>
+              <div><strong>Mode:</strong> <span id="successMode"></span></div>
+              <div><strong>Record Tag:</strong> <span id="successTestBadge"></span></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="/admin" class="btn btn-dark">View in Admin Dashboard</a>
+              <a href="/" class="btn btn-secondary">Back to homepage</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE PLAN SUMMARY -->
+        <aside class="summary-panel" aria-label="Selected plan summary">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:700;color:var(--yellow);letter-spacing:0.05em;">SELECTED PLAN</span>
+            <span class="tag-pill tag-yellow">PKR</span>
+          </div>
+          <h2 id="sumPlanName" style="font-size:28px;margin-bottom:4px;">Standard</h2>
+          <div id="sumPlanPrice" style="font-family:'DM Sans',sans-serif;font-size:32px;font-weight:800;margin-bottom:14px;">Rs. 9,999/month</div>
+
+          <div class="limits-box" style="background:rgba(255,255,255,0.11);color:#FFFFFF;">
+            <div id="sumReplies">3,000 AI replies per month</div>
+            <div id="sumComments">2,000 comments processed per month</div>
+          </div>
+
+          <ul class="feat-list" id="sumFeatures" style="color:#EDE9FF;margin-top:14px;"></ul>
+
+          <div class="sandbox-box" id="sandboxNoticeText">
+            <strong>Free Trial Mode:</strong> No credit card required. Your registration is saved persistently in our database via Vercel serverless API.
+          </div>
+
+          <p class="muted" style="margin-top:14px;font-size:12.5px;">
+            One AI-generated response counts as one AI reply. One eligible processed comment counts as one comment.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="f-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 BuzzChat. Working registration system powered by Vercel + Google Sheets.</span>
+        <span style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms-of-service">Terms of Service</a>
+          <a href="/refund-policy">Refund Policy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/js/common.js" defer></script>
+  <script src="/assets/js/signup.js" defer></script>
+</body>
+</html>

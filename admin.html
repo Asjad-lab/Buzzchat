@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — BuzzChat Registrations</title>
+  <meta name="description" content="Password-protected admin dashboard to review submitted BuzzChat registrations and email marketing subscribers." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="BuzzChat Home">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1E1348"/>
+          <path d="M12 10H22C24.76 10 27 12.24 27 15C27 17.76 24.76 20 22 20H12V10Z" fill="#FFC83D"/>
+          <path d="M12 20H24C26.76 20 29 22.24 29 25C29 27.76 26.76 30 24 30H12V20Z" fill="#FFC83D"/>
+          <rect x="12" y="10" width="4" height="22" rx="1.5" fill="#FFC83D"/>
+          <circle cx="19.5" cy="15" r="2" fill="#1E1348"/>
+          <circle cx="20.5" cy="25" r="2.2" fill="#1E1348"/>
+          <circle cx="30" cy="11" r="3" fill="#CF3F26"/>
+        </svg>
+        <span>Buzz<span class="chat">Chat</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/signup">Sign Up</a>
+        <a href="/admin" class="active">Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/signup" class="btn btn-dark">New Signup</a>
+        <button type="button" class="mobile-menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="/">Home</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/signup">Sign Up</a>
+      <a href="/admin">Admin</a>
+    </div>
+  </header>
+
+  <main id="main" class="section" style="padding-top:48px;min-height:75vh;">
+    <div class="container">
+      <!-- LOGIN PANEL -->
+      <section id="adminLoginSection" style="max-width:460px;margin:0 auto;">
+        <div class="card-panel">
+          <span class="feature-badge">Protected View</span>
+          <h1 style="font-size:28px;margin-bottom:8px;">Admin Dashboard</h1>
+          <p style="font-size:14.5px;color:var(--ink-muted);margin-bottom:20px;">Enter the <code>ADMIN_PASSWORD</code> configured in your Vercel environment variables to view saved registrations and email subscribers.</p>
+          <form id="adminLoginForm" novalidate>
+            <div class="form-group">
+              <label for="adminPassword">Admin password</label>
+              <input id="adminPassword" type="password" placeholder="Enter admin password" autocomplete="current-password" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Unlock dashboard &rarr;</button>
+            <div id="adminLoginFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- DASHBOARD CONTENT -->
+      <section id="adminDashSection" class="hidden">
+        <div class="toolbar">
+          <div>
+            <h1 style="font-size:32px;">Submitted Registrations</h1>
+            <p style="color:var(--ink-muted);font-size:14.5px;">Live records fetched from Google Sheets via <code>/api/admin/registrations</code>.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" id="refreshBtn" class="btn btn-secondary" style="padding:9px 16px;font-size:13.5px;">Refresh</button>
+            <button type="button" id="exportCsvBtn" class="btn btn-dark" style="padding:9px 16px;font-size:13.5px;">Export CSV</button>
+            <button type="button" id="logoutBtn" class="btn btn-secondary" style="padding:9px 16px;font-size:13.5px;">Sign out</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Registrations</div>
+            <div class="stat-num" id="statTotal">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Test / Demo Signups</div>
+            <div class="stat-num" id="statTest" style="color:var(--signal);">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Standard Plan</div>
+            <div class="stat-num" id="statStandard">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Email Subscribers</div>
+            <div class="stat-num" id="statSubs">0</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search name, business, email, ref ID..." aria-label="Search registrations" style="min-width:260px;flex:1;" />
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <select id="planFilter" aria-label="Filter by plan">
+              <option value="all">All plans</option>
+              <option value="Basic">Basic</option>
+              <option value="Standard">Standard</option>
+              <option value="Premium">Premium</option>
+            </select>
+            <select id="typeFilter" aria-label="Filter by submission type">
+              <option value="all">All submissions</option>
+              <option value="test">Test / Demo only</option>
+              <option value="live">Standard only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:36px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ref ID</th>
+                <th>Name &amp; Email</th>
+                <th>Business &amp; Platform</th>
+                <th>Plan</th>
+                <th>Type</th>
+                <th>UTM Campaign</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody id="registrationsBody">
+              <tr><td colspan="7" style="text-align:center;color:#6E688A;padding:24px;">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style="font-size:24px;margin-bottom:14px;">Email Marketing Subscribers</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Consent</th>
+                <th>UTM Source / Campaign</th>
+                <th>Subscribed</th>
+              </tr>
+            </thead>
+            <tbody id="subscribersBody">
+              <tr><td colspan="4" style="text-align:center;color:#6E688A;padding:24px;">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="f-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 BuzzChat Admin. Protected by server-side password check.</span>
+        <span style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms-of-service">Terms of Service</a>
+          <a href="/refund-policy">Refund Policy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/js/common.js" defer></script>
+  <script src="/assets/js/admin.js" defer></script>
+</body>
+</html>
